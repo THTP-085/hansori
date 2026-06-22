@@ -1,15 +1,30 @@
 # Hansori
 
-Small Python tools for Korean speech datasets.
+Hansori is a lightweight Python toolkit for Korean speech dataset preparation. It helps with transcript normalization, JSONL/CSV manifests, SubRip captions, dataset reports, and ASR-style error metrics.
 
-The project is early and focuses on practical dataset checks.
+## Install
 
-## Current shape
+```bash
+pip install hansori
+```
 
-The CLI and Python API are being built around manifest validation, text cleanup, metrics, and captions.
+## Quick start
 
-## Examples
+```bash
+hansori normalize "  안녕  WORLD "
+hansori romanize "한글"
+hansori metrics "안녕하세요" "안녕 하세요" --json-output
+hansori validate examples/manifest/sample.jsonl
+```
 
-Examples now cover manifests, normalization, metrics, and captions.
+## Python API
 
-Small naming cleanup landed around captions and reports.
+```python
+from hansori import normalize_transcript, romanize_rr, word_error_rate
+
+print(normalize_transcript("안녕 WORLD"))
+print(romanize_rr("한글"))
+print(word_error_rate("안녕하세요", "안녕 하세요").rate)
+```
+
+Hansori intentionally avoids model downloads. It fits preprocessing, evaluation, and dataset QA steps around ASR or multimodal experiments.
