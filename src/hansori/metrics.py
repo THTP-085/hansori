@@ -25,7 +25,9 @@ def edit_counts(reference: list[str], hypothesis: list[str]) -> ErrorRates:
     """Compute Levenshtein edit counts between token sequences."""
     rows = len(reference) + 1
     cols = len(hypothesis) + 1
-    dp: list[list[tuple[int, int, int, int]]] = [[(0, 0, 0, 0) for _ in range(cols)] for _ in range(rows)]
+    dp: list[list[tuple[int, int, int, int]]] = [
+        [(0, 0, 0, 0) for _ in range(cols)] for _ in range(rows)
+    ]
     for i in range(1, rows):
         cost, s, ins, d = dp[i - 1][0]
         dp[i][0] = (cost + 1, s, ins, d + 1)
@@ -52,12 +54,16 @@ def edit_counts(reference: list[str], hypothesis: list[str]) -> ErrorRates:
 
 def character_error_rate(reference: str, hypothesis: str) -> ErrorRates:
     """Compute character error rate after transcript normalization."""
-    return edit_counts(list(normalize_transcript(reference)), list(normalize_transcript(hypothesis)))
+    return edit_counts(
+        list(normalize_transcript(reference)), list(normalize_transcript(hypothesis))
+    )
 
 
 def word_error_rate(reference: str, hypothesis: str) -> ErrorRates:
     """Compute word error rate after transcript normalization."""
-    return edit_counts(normalize_transcript(reference).split(), normalize_transcript(hypothesis).split())
+    return edit_counts(
+        normalize_transcript(reference).split(), normalize_transcript(hypothesis).split()
+    )
 
 
 def syllable_error_rate(reference: str, hypothesis: str) -> ErrorRates:

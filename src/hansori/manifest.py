@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import csv
-import json
 from pathlib import Path
 from typing import Iterable
 
@@ -54,7 +53,7 @@ class Manifest(BaseModel):
                 continue
             try:
                 records.append(AudioRecord.model_validate_json(line))
-            except Exception as exc:  # pydantic keeps the useful detail here
+            except Exception as exc:
                 raise ManifestError(f"invalid jsonl record at line {line_no}: {exc}") from exc
         manifest = cls(records=records)
         manifest.validate_unique_ids()
@@ -70,12 +69,20 @@ class Manifest(BaseModel):
         return manifest
 
     def to_jsonl(self, path: str | Path) -> None:
-        Path(path).write_text("
-".join(r.model_dump_json() for r in self.records) + "
-", encoding="utf-8")
+        data = "\n".join(record.model_dump_json() for record in self.records) + "\n"
+        Path(path).write_text(data, encoding="utf-8")
 
     def to_csv(self, path: str | Path) -> None:
-        fields = ["id", "audio_path", "transcript", "duration", "sample_rate", "language", "speaker", "split"]
+        fields = [
+            "id",
+            "audio_path",
+            "transcript",
+            "duration",
+            "sample_rate",
+            "language",
+            "speaker",
+            "split",
+        ]
         with Path(path).open("w", newline="", encoding="utf-8") as handle:
             writer = csv.DictWriter(handle, fieldnames=fields)
             writer.writeheader()

@@ -53,9 +53,8 @@ def parse_srt(text: str) -> list[SrtCue]:
             start_raw, end_raw = [part.strip() for part in lines[1].split("-->")]
         except Exception as exc:
             raise CaptionError(f"invalid SRT block: {block}") from exc
-        cues.append(
-            SrtCue(index, parse_timestamp(start_raw), parse_timestamp(end_raw), "\n".join(lines[2:]))
-        )
+        text_body = "\n".join(lines[2:])
+        cues.append(SrtCue(index, parse_timestamp(start_raw), parse_timestamp(end_raw), text_body))
     return cues
 
 
