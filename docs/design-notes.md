@@ -83,3 +83,5 @@
 # Design notes
 
 Debug helpers are kept out of the public API; reproducible tests are preferred.
+
+- Incremental note 93: kept behavior stable while tightening boundaries.
