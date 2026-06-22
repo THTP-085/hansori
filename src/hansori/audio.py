@@ -25,7 +25,13 @@ def read_wave_info(path: str | Path) -> WaveInfo:
     """Read metadata from a PCM WAV file without loading samples."""
     wave_path = Path(path)
     with wave.open(str(wave_path), "rb") as handle:
-        return WaveInfo(wave_path, handle.getframerate(), handle.getnchannels(), handle.getnframes(), handle.getsampwidth())
+        return WaveInfo(
+            wave_path,
+            handle.getframerate(),
+            handle.getnchannels(),
+            handle.getnframes(),
+            handle.getsampwidth(),
+        )
 
 
 def sha256_file(path: str | Path, *, chunk_size: int = 1024 * 1024) -> str:

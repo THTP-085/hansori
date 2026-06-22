@@ -1,4 +1,4 @@
-from hansori.text import normalize_transcript, has_hangul
+from hansori.text import has_hangul, normalize_transcript
 
 
 def test_normalize_transcript():

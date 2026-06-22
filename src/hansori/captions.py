@@ -26,7 +26,12 @@ def parse_timestamp(value: str) -> float:
     match = _TIME_RE.fullmatch(value.strip())
     if not match:
         raise CaptionError(f"invalid SRT timestamp: {value}")
-    return int(match['h']) * 3600 + int(match['m']) * 60 + int(match['s']) + int(match['ms']) / 1000
+    return (
+        int(match["h"]) * 3600
+        + int(match["m"]) * 60
+        + int(match["s"])
+        + int(match["ms"]) / 1000
+    )
 
 
 def format_timestamp(seconds: float) -> str:
@@ -39,7 +44,9 @@ def format_timestamp(seconds: float) -> str:
 
 def parse_srt(text: str) -> list[SrtCue]:
     cues: list[SrtCue] = []
-    for block in re.split(r"\n\s*\n", text.strip()):
+    for block in re.split(r"
+\s*
+", text.strip()):
         lines = [line.rstrip() for line in block.splitlines() if line.strip()]
         if len(lines) < 3:
             continue
@@ -48,17 +55,21 @@ def parse_srt(text: str) -> list[SrtCue]:
             start_raw, end_raw = [part.strip() for part in lines[1].split("-->")]
         except Exception as exc:
             raise CaptionError(f"invalid SRT block: {block}") from exc
-        cues.append(SrtCue(index, parse_timestamp(start_raw), parse_timestamp(end_raw), "
-".join(lines[2:])))
+        cues.append(
+            SrtCue(index, parse_timestamp(start_raw), parse_timestamp(end_raw), "
+".join(lines[2:]))
+        )
     return cues
 
 
 def write_srt(cues: list[SrtCue]) -> str:
     blocks = []
     for i, cue in enumerate(cues, 1):
-        blocks.append(f"{i}
+        blocks.append(
+            f"{i}
 {format_timestamp(cue.start)} --> {format_timestamp(cue.end)}
-{cue.text}")
+{cue.text}"
+        )
     return "
 
 ".join(blocks) + "
@@ -78,5 +89,12 @@ def slice_long_cues(cues: list[SrtCue], *, max_duration: float = 8.0) -> list[Sr
         step = cue.duration / ((len(words) + size - 1) // size)
         for part, start_index in enumerate(range(0, len(words), size)):
             start = cue.start + part * step
-            out.append(SrtCue(len(out) + 1, start, min(cue.end, start + step), " ".join(words[start_index:start_index + size])))
+            out.append(
+                SrtCue(
+                    len(out) + 1,
+                    start,
+                    min(cue.end, start + step),
+                    " ".join(words[start_index : start_index + size]),
+                )
+            )
     return [SrtCue(i, cue.start, cue.end, cue.text) for i, cue in enumerate(out, 1)]

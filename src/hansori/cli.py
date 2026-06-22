@@ -36,8 +36,11 @@ def metrics(reference: str, hypothesis: str, json_output: bool = False) -> None:
         "cer": character_error_rate(reference, hypothesis).rate,
         "ser": syllable_error_rate(reference, hypothesis).rate,
     }
-    typer.echo(json.dumps(payload, ensure_ascii=False) if json_output else "
-".join(f"{k}: {v:.4f}" for k, v in payload.items()))
+    if json_output:
+        typer.echo(json.dumps(payload, ensure_ascii=False))
+    else:
+        typer.echo("
+".join(f"{key}: {value:.4f}" for key, value in payload.items()))
 
 
 @app.command()
@@ -57,10 +60,16 @@ def validate(manifest_path: Path, strict: bool = False, json_output: bool = Fals
 def captions(input_path: Path, output_path: Path, max_duration: float = 8.0) -> None:
     """Split long SRT cues into shorter chunks."""
     cues = parse_srt(input_path.read_text(encoding="utf-8"))
-    output_path.write_text(write_srt(slice_long_cues(cues, max_duration=max_duration)), encoding="utf-8")
+    output_path.write_text(
+        write_srt(slice_long_cues(cues, max_duration=max_duration)), encoding="utf-8"
+    )
 
 
 @app.command("dataset-card")
-def dataset_card(manifest_path: Path, output_path: Path, title: str = "Korean speech dataset") -> None:
+def dataset_card(
+    manifest_path: Path, output_path: Path, title: str = "Korean speech dataset"
+) -> None:
     """Render a compact Markdown dataset card."""
-    output_path.write_text(render_dataset_card(Manifest.from_jsonl(manifest_path), title=title), encoding="utf-8")
+    output_path.write_text(
+        render_dataset_card(Manifest.from_jsonl(manifest_path), title=title), encoding="utf-8"
+    )

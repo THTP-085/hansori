@@ -14,7 +14,12 @@ class ValidationReport:
     warnings: list[str] = field(default_factory=list)
 
     def to_markdown(self) -> str:
-        lines = ["# Dataset validation report", "", f"- Records: {self.records}", f"- Total duration: {self.total_duration:.2f}s"]
+        lines = [
+            "# Dataset validation report",
+            "",
+            f"- Records: {self.records}",
+            f"- Total duration: {self.total_duration:.2f}s",
+        ]
         if self.warnings:
             lines.append("- Warnings:")
             lines.extend(f"  - {warning}" for warning in self.warnings)
