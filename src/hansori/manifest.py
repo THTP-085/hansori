@@ -63,7 +63,7 @@ class Manifest(BaseModel):
     def from_csv(cls, path: str | Path) -> Manifest:
         with Path(path).open(newline="", encoding="utf-8") as handle:
             reader = csv.DictReader(handle)
-            records = [AudioRecord.model_validate(row) for row in reader]
+            records = [AudioRecord.model_validate(_clean_csv_row(row)) for row in reader]
         manifest = cls(records=records)
         manifest.validate_unique_ids()
         return manifest
@@ -114,3 +114,7 @@ def build_manifest(records: Iterable[AudioRecord]) -> Manifest:
     manifest = Manifest(records=list(records))
     manifest.validate_unique_ids()
     return manifest
+
+
+def _clean_csv_row(row: dict[str, str | None]) -> dict[str, str | None]:
+    return {key: (None if value == "" else value) for key, value in row.items()}
