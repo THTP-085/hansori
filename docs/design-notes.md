@@ -20,3 +20,5 @@
 - Incremental note 36: kept behavior stable while tightening boundaries.
 
 - Incremental note 37: kept behavior stable while tightening boundaries.
+
+- Incremental note 38: kept behavior stable while tightening boundaries.
