@@ -25,9 +25,7 @@ class ValidationReport:
             lines.extend(f"  - {warning}" for warning in self.warnings)
         else:
             lines.append("- Warnings: none")
-        return "
-".join(lines) + "
-"
+        return "\n".join(lines) + "\n"
 
 
 def validate_manifest(manifest: Manifest, *, strict: bool = False) -> ValidationReport:

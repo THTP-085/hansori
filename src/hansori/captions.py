@@ -44,9 +44,7 @@ def format_timestamp(seconds: float) -> str:
 
 def parse_srt(text: str) -> list[SrtCue]:
     cues: list[SrtCue] = []
-    for block in re.split(r"
-\s*
-", text.strip()):
+    for block in re.split(r"\n\s*\n", text.strip()):
         lines = [line.rstrip() for line in block.splitlines() if line.strip()]
         if len(lines) < 3:
             continue
@@ -56,8 +54,7 @@ def parse_srt(text: str) -> list[SrtCue]:
         except Exception as exc:
             raise CaptionError(f"invalid SRT block: {block}") from exc
         cues.append(
-            SrtCue(index, parse_timestamp(start_raw), parse_timestamp(end_raw), "
-".join(lines[2:]))
+            SrtCue(index, parse_timestamp(start_raw), parse_timestamp(end_raw), "\n".join(lines[2:]))
         )
     return cues
 
@@ -66,14 +63,9 @@ def write_srt(cues: list[SrtCue]) -> str:
     blocks = []
     for i, cue in enumerate(cues, 1):
         blocks.append(
-            f"{i}
-{format_timestamp(cue.start)} --> {format_timestamp(cue.end)}
-{cue.text}"
+            f"{i}\n{format_timestamp(cue.start)} --> {format_timestamp(cue.end)}\n{cue.text}"
         )
-    return "
-
-".join(blocks) + "
-"
+    return "\n\n".join(blocks) + "\n"
 
 
 def slice_long_cues(cues: list[SrtCue], *, max_duration: float = 8.0) -> list[SrtCue]:

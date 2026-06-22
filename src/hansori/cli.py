@@ -39,8 +39,7 @@ def metrics(reference: str, hypothesis: str, json_output: bool = False) -> None:
     if json_output:
         typer.echo(json.dumps(payload, ensure_ascii=False))
     else:
-        typer.echo("
-".join(f"{key}: {value:.4f}" for key, value in payload.items()))
+        typer.echo("\n".join(f"{key}: {value:.4f}" for key, value in payload.items()))
 
 
 @app.command()
