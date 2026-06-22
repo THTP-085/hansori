@@ -80,3 +80,6 @@
 - Incremental note 88: kept behavior stable while tightening boundaries.
 
 - Incremental note 90: kept behavior stable while tightening boundaries.
+# Design notes
+
+Debug helpers are kept out of the public API; reproducible tests are preferred.
