@@ -11,3 +11,5 @@ The CLI and Python API are being built around manifest validation, text cleanup,
 ## Examples
 
 Examples now cover manifests, normalization, metrics, and captions.
+
+Small naming cleanup landed around captions and reports.
