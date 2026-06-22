@@ -4,3 +4,5 @@
 - Incremental note 27: kept behavior stable while tightening boundaries.
 
 - Incremental note 28: kept behavior stable while tightening boundaries.
+
+- Incremental note 29: kept behavior stable while tightening boundaries.
