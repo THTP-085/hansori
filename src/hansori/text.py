@@ -18,9 +18,7 @@ def fold_compat_jamo(text: str) -> str:
 
 def strip_control_chars(text: str) -> str:
     """Remove invisible control characters except common spacing."""
-    return "".join(
-        ch for ch in text if unicodedata.category(ch)[0] != "C" or ch in "\t\n\r"
-    )
+    return "".join(ch for ch in text if unicodedata.category(ch)[0] != "C" or ch in "\t\n\r")
 
 
 def normalize_punctuation(text: str, *, keep: str = _ALLOWED_PUNCT) -> str:

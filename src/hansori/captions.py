@@ -26,12 +26,7 @@ def parse_timestamp(value: str) -> float:
     match = _TIME_RE.fullmatch(value.strip())
     if not match:
         raise CaptionError(f"invalid SRT timestamp: {value}")
-    return (
-        int(match["h"]) * 3600
-        + int(match["m"]) * 60
-        + int(match["s"])
-        + int(match["ms"]) / 1000
-    )
+    return int(match["h"]) * 3600 + int(match["m"]) * 60 + int(match["s"]) + int(match["ms"]) / 1000
 
 
 def format_timestamp(seconds: float) -> str:
