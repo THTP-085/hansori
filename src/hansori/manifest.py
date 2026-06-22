@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import csv
 from pathlib import Path
-from typing import Iterable
+from collections.abc import Iterable
 
 from pydantic import BaseModel, Field, field_validator
 
@@ -46,7 +46,7 @@ class Manifest(BaseModel):
     records: list[AudioRecord]
 
     @classmethod
-    def from_jsonl(cls, path: str | Path) -> "Manifest":
+    def from_jsonl(cls, path: str | Path) -> Manifest:
         records = []
         for line_no, line in enumerate(Path(path).read_text(encoding="utf-8").splitlines(), 1):
             if not line.strip():
@@ -60,7 +60,7 @@ class Manifest(BaseModel):
         return manifest
 
     @classmethod
-    def from_csv(cls, path: str | Path) -> "Manifest":
+    def from_csv(cls, path: str | Path) -> Manifest:
         with Path(path).open(newline="", encoding="utf-8") as handle:
             reader = csv.DictReader(handle)
             records = [AudioRecord.model_validate(row) for row in reader]
