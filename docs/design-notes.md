@@ -78,3 +78,5 @@
 - Incremental note 87: kept behavior stable while tightening boundaries.
 
 - Incremental note 88: kept behavior stable while tightening boundaries.
+
+- Incremental note 90: kept behavior stable while tightening boundaries.
