@@ -58,3 +58,5 @@
 - Incremental note 59: kept behavior stable while tightening boundaries.
 
 - Incremental note 60: kept behavior stable while tightening boundaries.
+
+- Incremental note 66: kept behavior stable while tightening boundaries.
